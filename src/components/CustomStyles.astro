@@ -1,70 +1,24 @@
----
-import '@fontsource-variable/inter';
----
-
-<style is:inline>
-  :root {
-    --aw-font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-    --aw-font-serif: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-    --aw-font-heading: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-
-    --aw-color-primary: #38bdf8;
-    --aw-color-secondary: #0284c7;
-    --aw-color-accent: #7dd3fc;
-
-    --aw-color-text-heading: rgb(15 23 42);
-    --aw-color-text-default: rgb(30 41 59);
-    --aw-color-text-muted: rgb(71 85 105);
-    --aw-color-bg-page: rgb(255 255 255);
-    --aw-color-bg-page-dark: rgb(3 6 23);
-  }
-
-  .dark {
-    --aw-color-primary: #38bdf8;
-    --aw-color-secondary: #0284c7;
-    --aw-color-accent: #7dd3fc;
-
-    --aw-color-text-heading: rgb(248 250 252);
-    --aw-color-text-default: rgb(229 231 235);
-    --aw-color-text-muted: rgb(148 163 184);
-    --aw-color-bg-page: rgb(3 6 23);
-  }
-</style>
-
 <style is:global>
-  .btn-primary {
+  :root {
+    --aw-color-primary: #38bdf8;
+    --aw-color-secondary: #0284c7;
+    --aw-color-accent: #7dd3fc;
+  }
+
+  .btn-primary,
+  a.btn-primary,
+  button.btn-primary {
     background-color: #7dd3fc;
     border-color: #38bdf8;
     color: #0f172a;
   }
 
   .btn-primary:hover,
-  .btn-primary:focus-visible {
+  .btn-primary:focus-visible,
+  a.btn-primary:hover,
+  button.btn-primary:hover {
     background-color: #38bdf8;
     border-color: #0284c7;
     color: #0f172a;
-  }
-
-  .btn-secondary {
-    border-color: #38bdf8;
-    color: #0284c7;
-  }
-
-  .btn-secondary:hover,
-  .btn-secondary:focus-visible {
-    background-color: rgb(125 211 252 / 0.16);
-    border-color: #0284c7;
-    color: #0f172a;
-  }
-
-  .dark .btn-secondary {
-    border-color: #7dd3fc;
-    color: #7dd3fc;
-  }
-
-  .dark .btn-secondary:hover,
-  .dark .btn-secondary:focus-visible {
-    background-color: rgb(125 211 252 / 0.18);
-    color: #f8fafc;
   }
 </style>
