@@ -1,0 +1,136 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Headline from '~/components/widgets/Headline.astro';
+
+const metadata = {
+  title: 'Wins — Boss Fight PR',
+  description: 'Selected press features, reviews, interviews and premieres secured by Boss Fight PR.',
+};
+
+const wins = [
+  {
+    file: 'sharif_mixmag.jpg',
+    title: 'Mixmag Australia — Sharif Galal Feature',
+    url: 'https://mixmag.net.au/feature/twenty-years-after-the-groove-train-sharif-galal-has-a-flashback',
+  },
+  {
+    file: 'jacketweather_gogoboots.jpg',
+    title: 'Scenestr — Jacket Weather Premiere',
+    url: 'https://scenestr.com.au/music/premiere-watch-jack-weather-s-debut-music-video-go-go-boots-20211014',
+  },
+  {
+    file: 'oksure_eternal.jpg',
+    title: 'BSPoaque — OK SURE Feature',
+    url: 'https://bspoque.com/max-lawrence-ok-sure-osopho-eternal-whtvr/',
+  },
+  {
+    file: 'slinkee_icanfeelyou.jpg',
+    title: 'Beat Magazine — Slinkee Minx',
+    url: 'https://beat.com.au/slinkee-minx-the-iconic-dance-pop-duo-returns-with-brand-new-single-i-can-feel-u/',
+  },
+  {
+    file: 'vanberg_obnoxious.jpg',
+    title: 'Scenestr — Van Berg Feature',
+    url: 'https://scenestr.com.au/music/5-condescending-nicknames-melbourne-band-van-berg-never-want-to-be-called-20210917',
+  },
+  {
+    file: 'jq_voxwave.jpg',
+    title: 'Voxwave — Jack Quigley Album Feature',
+    url: 'https://voxwavemag.com/2026/10/16/jack-quigleys-garden-the-debut-album-upstream-vol-1/',
+  },
+  {
+    file: 'cg_thepartae.jpg',
+    title: 'The Partae — Chasing Ghosts Review',
+    url: 'https://thepartae.com/chasing-ghosts-therapy-album-review/',
+  },
+  {
+    file: 'wb_rollingstone.jpg',
+    title: 'Rolling Stone Australia — Watermelon Boy Interview',
+    url: 'https://au.rollingstone.com/music/music-features/watermelon-boy-interview-34323',
+  },
+  {
+    file: 'kayex_ps_themusic.jpg',
+    title: 'The Music — Kayex Review',
+    url: 'https://themusic.com/reviews/listen-kayex-mindless/B74TGxodHB8/25-03-21',
+  },
+  {
+    file: 'crisgamble_beat.jpg',
+    title: 'Beat Magazine — Cris Gamble',
+    url: 'https://beat.com.au/cris-gamble-and-his-new-out-of-this-world-single-en-la-nave/',
+  },
+  {
+    file: 'vonsharp_tml.jpg',
+    title: 'Too Much Love — Von Sharp',
+    url: 'https://www.toomuchlovemagazine.com/article/von-sharp-proves-all-naysayers-wrong-with-see-the-lights',
+  },
+  {
+    file: 'oksure_happymag.jpg',
+    title: 'Happy Mag — OK SURE Interview',
+    url: 'https://happymag.tv/interview-ok-sure/',
+  },
+  {
+    file: 'sharif_cultr.jpg',
+    title: 'Cultr — Sharif Galal & Collaborators',
+    url: 'https://www.cultr.com/news/sharif-galal-joins-forces-with-mc-shureshock-omegaman-and-masry-on-collaborative/',
+  },
+  {
+    file: 'paces_forte.jpg',
+    title: 'Forte Magazine — Paces',
+    url: 'https://fortemagazine.com.au/from-splendour-to-a-powerful-serenade-paces-unveils-sentimental-single-silver-lining/',
+  },
+  {
+    file: 'jq_plastic.jpg',
+    title: 'Plastic Magazine — Jack Quigley',
+    url: 'https://plasticmag.co.uk/2026/10/debut-album-from-jack-quigley/',
+  },
+  {
+    file: 'wb_edmreviewer.jpg',
+    title: 'EDM Reviewer — Watermelon Boy Review',
+    url: 'https://edmreviewer.com/2024/08/02/summer-is-here-a-review-of-watermelon-boys-album-the-wow-signal/',
+  },
+  {
+    file: 'claireknight_happymag.jpg',
+    title: 'Happy Mag — Claire Knight',
+    url: 'https://happymag.tv/claire-knight-scorpio-szn/',
+  },
+  {
+    file: 'dayliights_musicpave.jpg',
+    title: 'Música Pavê — Dayliights',
+    url: 'https://musicapave.com/semibreves/conheca-dayliites/',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <section class="mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-16">
+    <Headline
+      title="Selected Wins"
+      subtitle="Press features, reviews, interviews and premieres secured for independent artists."
+    />
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        wins.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+              <img
+                src={`/wins/${item.file}`}
+                alt={item.title}
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+              />
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
