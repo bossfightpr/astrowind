@@ -1,7 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import ContactUs from '~/components/widgets/ContactUs.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 
 const metadata = {
@@ -10,24 +9,21 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
   <HeroText
     tagline="Release Intake"
     title="Pitch your next release"
     subtitle="Send through your track links, release date, press assets and preferred tier so we can map out a campaign."
   />
 
-  <!-- Google Form Embed Block ************ -->
   <section class="mx-auto max-w-4xl px-4 pb-12 sm:px-6">
     <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <h2 class="mb-2 text-xl font-bold">Campaign Submission Form</h2>
       <p class="mb-4 text-sm text-muted">
-        Swap the <code>src</code> URL below with your Google Form embed link (make sure Goomba, M. Bison, Ganondorf,
-        Ridley and Custom are listed in the tier dropdown).
+        Select Goomba, M. Bison, Ganondorf, Ridley or Custom inside the form below.
       </p>
       <div class="overflow-hidden rounded border border-gray-200 dark:border-slate-700">
         <iframe
-          src="https://docs.google.com/forms/d/e/REPLACE_WITH_YOUR_FORM_ID/viewform?embedded=true"
+          src="https://docs.google.com/forms/d/e/1FAIpQLScy7gXbbCHu9-L91gIaedT_EHvEw_Xyt3YE1ayrsO339sUdRQ/viewform?embedded=true"
           width="100%"
           height="900"
           frameborder="0"
@@ -41,25 +37,24 @@ const metadata = {
     </div>
   </section>
 
-  <!-- Fallback Contact Form ************* -->
-  <ContactUs
-    id="form"
-    title="Prefer a quick note?"
-    subtitle="If you are pitching a Custom package or need to check availability before locking dates, send a direct message."
-    inputs={[
+  <Features2
+    title="Direct lines"
+    items={[
       {
-        type: 'text',
-        name: 'name',
-        label: 'Artist / Manager Name',
+        title: 'General and Submissions',
+        description: 'bossfightpr@gmail.com',
+        icon: 'tabler:mail',
       },
       {
-        type: 'email',
-        name: 'email',
-        label: 'Email',
+        title: 'Inbound Aliases',
+        description: 'arlo@ and info@ route straight to bossfightpr@gmail.com',
+        icon: 'tabler:inbox',
+      },
+      {
+        title: 'Location',
+        description: 'Melbourne / Naarm, Australia',
+        icon: 'tabler:map-pin',
       },
     ]}
-    textarea={{
-      label: 'Release details & tier (Goomba, M. Bison, Ganondorf, Ridley or Custom)',
-    }}
-    disclaimer={{
-      label: 'By submitting,
+  />
+</Layout>
