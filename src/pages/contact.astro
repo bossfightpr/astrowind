@@ -1,30 +1,56 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import ContactUs from '~/components/widgets/Contact.astro';
+import ContactUs from '~/components/widgets/ContactUs.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 
 const metadata = {
-  title: 'Contact',
-  description:
-    'Contact page demo built with AstroWind: a form, contact details and support links in one accessible layout.',
+  title: 'Submit a Release — Boss Fight PR',
 };
 ---
 
 <Layout metadata={metadata}>
   <!-- HeroText Widget ******************* -->
+  <HeroText
+    tagline="Release Intake"
+    title="Pitch your next release"
+    subtitle="Send through your track links, release date, press assets and preferred tier so we can map out a campaign."
+  />
 
-  <HeroText tagline="Contact" title="Let's Connect!" />
+  <!-- Google Form Embed Block ************ -->
+  <section class="mx-auto max-w-4xl px-4 pb-12 sm:px-6">
+    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+      <h2 class="mb-2 text-xl font-bold">Campaign Submission Form</h2>
+      <p class="mb-4 text-sm text-muted">
+        Swap the <code>src</code> URL below with your Google Form embed link (make sure Goomba, M. Bison, Ganondorf,
+        Ridley and Custom are listed in the tier dropdown).
+      </p>
+      <div class="overflow-hidden rounded border border-gray-200 dark:border-slate-700">
+        <iframe
+          src="https://docs.google.com/forms/d/e/REPLACE_WITH_YOUR_FORM_ID/viewform?embedded=true"
+          width="100%"
+          height="900"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="Boss Fight PR Release Intake Form"
+        >
+          Loading form…
+        </iframe>
+      </div>
+    </div>
+  </section>
 
+  <!-- Fallback Contact Form ************* -->
   <ContactUs
     id="form"
-    title="Drop us a message today!"
-    subtitle="For quicker answers, explore our FAQs section. You may find the solution you're looking  for right there! If not, our support team is delighted to help you."
+    title="Prefer a quick note?"
+    subtitle="If you are pitching a Custom package or need to check availability before locking dates, send a direct message."
     inputs={[
       {
         type: 'text',
         name: 'name',
-        label: 'Name',
+        label: 'Artist / Manager Name',
       },
       {
         type: 'email',
@@ -33,49 +59,7 @@ const metadata = {
       },
     ]}
     textarea={{
-      label: 'Message',
+      label: 'Release details & tier (Goomba, M. Bison, Ganondorf, Ridley or Custom)',
     }}
     disclaimer={{
-      label:
-        'By submitting this contact form, you acknowledge and agree to the collection of your personal information.',
-    }}
-    description="Our support team typically responds within 24 business hours."
-  />
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="We are here to help!"
-    items={[
-      {
-        title: 'General support',
-        description: `Chat with us for inquiries related to account management, website navigation, payment issues, accessing purchased templates or general questions about the website's functionality.`,
-      },
-      {
-        title: 'Contact sales',
-        description:
-          'Chat with us for questions about purchases, customization options, licensing for commercial use, inquiries about specific template, etc.',
-      },
-      {
-        title: 'Technical support',
-        description:
-          'Chat with us when facing issues like template installation, problems editing difficulties, compatibility issues with software or download errors, or other technical challenges related to using the templates.',
-      },
-      {
-        title: 'Phone',
-        description: '+1 (234) 567-890',
-        icon: 'tabler:headset',
-      },
-      {
-        title: 'Email',
-        description: 'contact@support.com',
-        icon: 'tabler:mail',
-      },
-      {
-        title: 'Location',
-        description: '1234 Lorem Ipsum St, 12345, Miami, EEUU',
-        icon: 'tabler:map-pin',
-      },
-    ]}
-  />
-</Layout>
+      label: 'By submitting,
