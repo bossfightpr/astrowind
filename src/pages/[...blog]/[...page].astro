@@ -1,16 +1,17 @@
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
 
 import Layout from '~/layouts/PageLayout.astro';
+import BlogList from '~/components/blog/List.astro';
 import Headline from '~/components/blog/Headline.astro';
-import Grid from '~/components/blog/Grid.astro';
 import Pagination from '~/components/blog/Pagination.astro';
+
+import { blogListRobots, fetchPosts } from '~/utils/blog';
 
 export const prerender = true;
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const allPosts = await getCollection('post');
+  const allPosts = await fetchPosts();
 
   const demoSlugs = new Set([
     'get-started-website-with-astro-tailwind-css',
@@ -18,25 +19,21 @@ export const getStaticPaths = (async ({ paginate }) => {
     'astrowind-template-in-depth',
   ]);
 
-  const posts = allPosts
-    .filter((post) => {
-      const data = post.data as Record<string, unknown>;
-      const slug = post.id.replace(/\.(md|mdx)$/i, '');
-      const tags = Array.isArray(data.tags) ? data.tags.map((t) => String(t).toLowerCase()) : [];
+  const posts = allPosts.filter((post) => {
+    const slug = String(post.slug ?? post.permalink ?? '').toLowerCase();
+    const tags = Array.isArray(post.tags)
+      ? post.tags.map((t) => (typeof t === 'string' ? t.toLowerCase() : String(t?.slug ?? t?.title ?? '').toLowerCase()))
+      : [];
 
-      if (data.draft === true) return false;
-      if (demoSlugs.has(slug)) return false;
-      if (slug.includes('demo') || slug.includes('astrowind')) return false;
-      if (tags.includes('astrowind') || tags.includes('template')) return false;
-      return true;
-    })
-    .sort((a, b) => {
-      const dateA = new Date(String(a.data.publishDate ?? 0)).valueOf();
-      const dateB = new Date(String(b.data.publishDate ?? 0)).valueOf();
-      return dateB - dateA;
-    });
+    if (demoSlugs.has(slug)) return false;
+    if (slug.includes('demo') || slug.includes('astrowind')) return false;
+    if (tags.includes('astrowind') || tags.includes('template')) return false;
+    return true;
+  });
 
-  return paginate(posts, { pageSize: 12 });
+  return paginate(posts, {
+    pageSize: 12,
+  });
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
@@ -46,6 +43,10 @@ const { page } = Astro.props as Props;
 const metadata = {
   title: 'Blog',
   description: 'A selection of the best current releases',
+  robots: {
+    index: blogListRobots?.index,
+    follow: blogListRobots?.follow,
+  },
   openGraph: {
     type: 'blog',
   },
@@ -58,7 +59,7 @@ const metadata = {
       Blog
     </Headline>
 
-    <Grid posts={page.data} />
+    <BlogList posts={page.data} />
 
     <Pagination
       prevUrl={page.url.prev}
