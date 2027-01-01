@@ -6,34 +6,12 @@ import BlogList from '~/components/blog/List.astro';
 import Headline from '~/components/blog/Headline.astro';
 import Pagination from '~/components/blog/Pagination.astro';
 
-import { blogListRobots, fetchPosts } from '~/utils/blog';
+import { blogListRobots, getStaticPathsBlogList } from '~/utils/blog';
 
 export const prerender = true;
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const allPosts = await fetchPosts();
-
-  const demoSlugs = new Set([
-    'get-started-website-with-astro-tailwind-css',
-    'markdown-elements-demo-post',
-    'astrowind-template-in-depth',
-  ]);
-
-  const posts = allPosts.filter((post) => {
-    const slug = String(post.slug ?? post.permalink ?? '').toLowerCase();
-    const tags = Array.isArray(post.tags)
-      ? post.tags.map((t) => (typeof t === 'string' ? t.toLowerCase() : String(t?.slug ?? t?.title ?? '').toLowerCase()))
-      : [];
-
-    if (demoSlugs.has(slug)) return false;
-    if (slug.includes('demo') || slug.includes('astrowind')) return false;
-    if (tags.includes('astrowind') || tags.includes('template')) return false;
-    return true;
-  });
-
-  return paginate(posts, {
-    pageSize: 12,
-  });
+  return await getStaticPathsBlogList({ paginate });
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
