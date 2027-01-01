@@ -29,7 +29,7 @@ export const headerData = {
     },
     {
       text: 'Wins',
-      href: getPermalink('/about'),
+      href: getPermalink('/wins'),
     },
     {
       text: 'Blog',
@@ -50,7 +50,7 @@ export const footerData = {
       links: [
         { text: 'Services', href: getPermalink('/services') },
         { text: 'Tiers & Pricing', href: getPermalink('/pricing') },
-        { text: 'Clients & Wins', href: getPermalink('/about') },
+        { text: 'Clients & Wins', href: getPermalink('/wins') },
         { text: 'Press Blog', href: getBlogPermalink() },
       ],
     },
