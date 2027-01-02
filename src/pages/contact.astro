@@ -3,7 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 
 const metadata = {
-  title: 'Contact — Boss Fight PR',
+  title: 'Contact - Boss Fight PR',
   description: 'Submit your music and campaign details to Boss Fight PR.',
 };
 
@@ -17,7 +17,7 @@ const formDirectUrl =
   <HeroText
     tagline="Submit Your Music"
     title="Tell Us About Your Project"
-    subtitle="Boss Fight PR will only take on a project if we believe we can secure valuable coverage. Show us your stuff and we'll come back to you with a plan. No invoice is generated until we come to agreement on a PR package."
+    subtitle={"Boss Fight PR will only take on a project if we believe we can secure valuable coverage. Show us your stuff and we'll come back to you with a plan. No invoice is generated until we come to agreement on a PR package."}
   />
 
   <section class="px-4 py-10 mx-auto max-w-4xl sm:px-6 lg:px-8">
@@ -26,4 +26,29 @@ const formDirectUrl =
       <p class="mt-2 text-muted">Reach out to us via the below form</p>
     </div>
 
-    <div class="w-full overflow-hidden rounded-lg border border-gray-200 dark:border-
+    <div class="w-full overflow-hidden rounded-lg border border-gray-200 dark:border-slate-700 bg-white">
+      <iframe
+        src={formEmbedUrl}
+        width="640"
+        height="1161"
+        class="w-full h-[1161px] border-0"
+        loading="lazy"
+        title="Boss Fight PR Campaign Submission Form"
+      >
+        Loading…
+      </iframe>
+    </div>
+
+    <p class="mt-4 text-center text-sm text-muted">
+      Having trouble viewing the form?
+      <a
+        href={formDirectUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline hover:text-primary"
+      >
+        Open it in a new tab
+      </a>.
+    </p>
+  </section>
+</Layout>
