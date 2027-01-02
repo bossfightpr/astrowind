@@ -1,7 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
   title: 'Boss Fight PR — Independent Music Publicity',
@@ -27,11 +26,4 @@ const metadata = {
       Boss Fight PR specialises in press and playlisting placement for independent Australian musicians.
     </Fragment>
   </Hero>
-
-  <CallToAction actions={[{ variant: 'primary', text: 'Submit a Release', href: '/contact' }]}>
-    <Fragment slot="title">Ready to launch your next release?</Fragment>
-    <Fragment slot="subtitle">
-      Send your links, dates and preferred tier to get started.
-    </Fragment>
-  </CallToAction>
 </Layout>
