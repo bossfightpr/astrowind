@@ -40,7 +40,14 @@ export const headerData = {
       href: getPermalink('/contact'),
     },
   ],
-  actions: [{ text: 'Submit a Release', href: getPermalink('/contact') }],
+  actions: [
+    {
+      text: 'Submit a Release',
+      href: 'https://docs.google.com/forms/d/e/1FAIpQLSeC_5U8WLZkFd_EKI_ihKye8qn3ICjnjoAG-dsInVCBFb2yEQ/viewform',
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    },
+  ],
 };
 
 export const footerData = {
@@ -76,10 +83,4 @@ export const footerData = {
     { text: 'Privacy Policy', href: getPermalink('/privacy') },
   ],
   socialLinks: [
-    { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
-    { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:bossfightpr@gmail.com' },
-  ],
-  footNote: `
-    © Boss Fight PR · Built on <a class="text-blue-600 underline dark:text-muted" href="https://github.com/arthelokyo/astrowind">AstroWind</a>
-  `,
-};
+    { ariaLabel:
